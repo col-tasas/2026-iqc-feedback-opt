@@ -1,47 +1,48 @@
 <!-- PROJECT SHIELDS -->
 [![arXiv][arxiv-shield]][arxiv-url]
 [![MIT License][license-shield]][license-url]
-[![ReseachGate][researchgate-shield]][researchgate-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 [![Scholar][scholar-shield]][scholar-url]
 <!-- [![finalpaper][finalpaper-shield]][finalpaper-url] -->
 <!-- [![Webpage][webpage-shield]][webpage-url] -->
+<!-- [![ResearchGate][researchgate-shield]][researchgate-url] -->
 
 # A Generalized Plant Perspective on Linear-Convex Feedback Optimization
 
 This repository contains the implementations from our paper
 
-> F. Jakob and A. Iannelli. "A Generalized Plant Perspective on Linear-Convex Feedback Optimization." arXiv preprint. arXiv:2606.14471 (2026). 
+> F. Jakob and A. Iannelli. "A Generalized Plant Perspective on Linear-Convex Feedback Optimization." arXiv preprint. arXiv:2606.14471 (2026).
 
 ## Installation
 
-This repository was developed and tested using MATLAB R2023b with the following dependencies:
-
-- Simulink
-- Robust Control Toolbox
-- [IQClab](https://github.com/JoostVeenman/IQClab)
-
-Standalone ODE solver routines will follow to replace the Simulink dependency.
-
-### Installing IQClab
-
-The correct commit of IQClab will be pulled as submodule upon cloning:
+This repository was developed and tested using Python 3.11. Clone the repository and install the dependencies:
 
 ```
-git clone  --recurse-submodules https://github.com/col-tasas/2026-iqc-feedback-opt.git
+pip install -r requirements.txt
 ```
 
-After cloning, go to the [IQClab installation file](https://github.com/JoostVeenman/IQClab/blob/main/IQClab_install.m) and correctly set the path of the toolbox.
+To run the notebooks, you additionally need Jupyter (`pip install jupyter`) or an editor with notebook support.
 
-IQClab can be used standalone through the MATLAB built-in SDP parser LMILab. However, several scripts rely on the alternative parser YALMIP in combination with the MOSEK solver. YALMIP can be downloaded [here](https://yalmip.github.io/download/), and an academic MOSEK license can be requested [here](https://www.mosek.com/products/academic-licenses/).
-
+The LMIs are parsed with CVXPY and solved with MOSEK. An academic MOSEK license can be requested [here](https://www.mosek.com/products/academic-licenses/).
 
 ## Running the code
 
-The `src` directory yields executable scripts to recreate the numeric experiments of the paper.
+The `notebooks` directory contains one notebook per numerical result of the paper:
+
+| Notebook | Result |
+|---|---|
+| `tables_1_2.ipynb` | Tables I and II: certified gains of the gradient-flow controller |
+| `fig_3.ipynb` | Fig. 3: certified performance of the gradient-flow controller |
+| `fig_4.ipynb` | Fig. 4: comparison to synthesized dynamic controllers |
+| `fig_5.ipynb` | Fig. 5: constrained OSS problem |
+| `table_3.ipynb` | Table III: compute times for the multicore processor |
+| `fig_7.ipynb` | Fig. 7: closed loop of the multicore processor |
+
+The `src` directory contains the IQCs, the analysis and synthesis LMIs, and the example plants.
+
+The synthesized controllers are stored as `.npz` files next to the notebooks. To synthesize a controller again, delete its file and rerun the notebook.
 
 Note that the IQC synthesis is sensitive w.r.t. its numerical parameters. Careful tuning is recommended.
-
 
 ## Contact
 🧑‍💻 Fabian Jakob
